@@ -1,24 +1,26 @@
-# QuestFirebase_0056
-
-Implementasi aplikasi Android Jetpack Compose dengan integrasi **Firebase Cloud Firestore** (Activity 11 - Firebase).
-
-## Fitur Utama
-- Menampilkan daftar data siswa dari koleksi `siswa` di Cloud Firestore (`HomeScreen`).
-- Menambahkan data siswa baru dengan validasi input (`EntrySiswaScreen`).
-- Arsitektur MVVM dengan `ContainerApp`, `RepositorySiswa`, `HomeViewModel`, dan `EntryViewModel`.
-
 ## Screenshot Hasil Running & Operasi
 
-> Simpan gambar hasil screenshot emulator/perangkat ke folder `screenshots/` lalu sesuaikan nama file di bawah ini.
+### 1. Form Tambah Data Siswa
+Tombol `Submit` dalam kondisi nonaktif selama field wajib (`Nama Siswa*`, `Alamat Siswa*`, `Telpon Siswa*`) belum terisi lengkap.
 
-### 1. Halaman Utama (Daftar Siswa)
-![Halaman Home](screenshots/01_home.png)
+![Form Entry Kosong](screenshots/01_entry_kosong.png)
 
 ### 2. Form Tambah Data Siswa
-![Halaman Entry](screenshots/02_entry.png)
+Setelah seluruh field diisi (`Nur Rizqi`, `Yogyakarta`, `081234567890`), validasi terpenuhi dan tombol `Submit` aktif untuk menyimpan data ke Cloud Firestore.
 
-### 3. Hasil Penambahan Data di Aplikasi
-![Hasil Tambah Data](screenshots/03_after_add.png)
+![Form Entry Terisi](screenshots/02_entry_terisi.png)
 
-### 4. Data Tersimpan di Firebase Cloud Firestore Console
-![Firestore Console](screenshots/04_firestore_console.png)
+### 3. Halaman Utama Setelah Menambah Data
+Setelah menekan `Submit`, data berhasil disimpan ke Cloud Firestore dan langsung ditampilkan pada daftar siswa di `HomeScreen`.
+
+![Halaman Home Setelah Tambah Data](screenshots/03_home_setelah_tambah.png)
+
+### 4. Uji Persistensi Data / Aplikasi Dibuka Ulang
+Setelah aplikasi ditutup paksa (*force-stop*) dan dijalankan ulang, data siswa tetap dimuat kembali dari server Cloud Firestore.
+
+![Persistensi Data Firestore](screenshots/04_persistensi_firestore.png)
+
+### 5. Verifikasi Data di Firebase Cloud Firestore Console
+Dokumen siswa tersimpan pada koleksi `siswa` di Firebase Cloud Firestore (`fir-kotlin-4afb2`).
+
+![Firestore Console](screenshots/05_firestore_console.png)
